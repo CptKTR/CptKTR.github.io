@@ -1,0 +1,41 @@
+---
+import { getEntry } from 'astro:content';
+import logo from '../assets/brand/ktr-black.png';
+import '../styles/site.css';
+
+interface Props {
+  /** Browser tab title. */
+  title: string;
+}
+
+const { title } = Astro.props;
+const site = (await getEntry('site', 'site'))!;
+const s = site.data;
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{title}</title>
+</head>
+<body>
+  <a class="skip" href="#main">{s.nav.skip}</a>
+
+  <header class="masthead">
+    <div class="page">
+      <a class="identity" href="#cover"><img class="identity-logo" src={logo.src} alt="" width={logo.width} height={logo.height}>{s.identity}</a>
+      <nav aria-label="Primary">
+        <a class="nav-record" href="#record">{s.nav.record}</a>
+        <a class="nav-originals" href="#originals">{s.nav.originals}</a>
+        <a class="nav-next" href="#next">{s.nav.whatsNext}</a>
+        <a href="#bio">{s.nav.bio}</a>
+      </nav>
+    </div>
+  </header>
+
+  <slot />
+</body>
+</html>

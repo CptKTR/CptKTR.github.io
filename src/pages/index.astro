@@ -1,0 +1,453 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import portrait from '../assets/portrait/kyle-thomas-reid.jpg';
+
+const site = (await getEntry('site', 'site'))!;
+const s = site.data;
+const projects = await getCollection('projects');
+const games = (await getCollection('games')).sort((a, b) => a.data.order - b.data.order);
+const music = (await getCollection('music')).sort((a, b) => a.data.order - b.data.order);
+const gallery = (await getCollection('gallery')).sort((a, b) => a.data.order - b.data.order);
+const art = gallery.filter((g) => g.data.media === 'art');
+const photos = gallery.filter((g) => g.data.media === 'photo');
+
+const groupKeys = ['lbe', 'attractions', 'games', 'rd'] as const;
+const groups = groupKeys.map((key) => ({
+  key,
+  id: `group-${key}`,
+  label: s.groups[key],
+  items: projects.filter((p) => p.data.group === key).sort((a, b) => a.data.ledgerOrder - b.data.ledgerOrder),
+}));
+const highlights = s.highlights.slugs.map((slug) => projects.find((p) => p.id === slug)!);
+const statusLabel = (v: string) => ({ prototype: 'Prototype', 'in-development': 'In development', released: 'Released' } as Record<string, string>)[v] ?? v;
+---
+
+<Site title="Kyle Thomas Reid — Edition">
+  <div class="ms-progress" aria-hidden="true"></div>
+
+  <main id="main">
+
+    <!-- Cover -->
+    <section class="spread spread-cover" id="cover" aria-labelledby="cover-title">
+      <div class="page">
+        <div class="cover-banner">
+          <p class="cover-eyebrow">{s.eyebrow}</p>
+          <h1 class="cover-claim" id="cover-title">
+            {s.headline.map((line, i) => <span class={`line line-${i + 1}`}><span class="line-inner">{line}</span></span>)}
+          </h1>
+          <p class="marginalia" aria-hidden="true">{s.motion.marginalia.map((w, i) => <span class={`mw mw-${'abc'[i]}`}>{w}</span>)}</p>
+        </div>
+        <div class="cover-islands">
+          <div class="cover-island-a">
+            <p class="cover-deck">{s.deck}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Record -->
+    <section class="spread" id="record" aria-labelledby="record-title">
+      <div class="page">
+        <h2 class="sr-only" id="record-title">The record</h2>
+
+        <div class="highlights-head">
+          <p class="micro">{s.highlights.heading}</p>
+        </div>
+
+        <div class="highlights">
+          {highlights.map((p, i) => (
+            <article class={`highlight highlight-${'abc'[i]}`} data-key={p.id}>
+              <figure>
+                <img class="plate-block" src={p.data.image.src} alt={p.data.imageAlt ?? ''} width={p.data.image.width} height={p.data.image.height} loading="eager" />
+                <figcaption>
+                  <span class="caption-title">{p.data.title}</span>
+                  <span class="caption-line">{p.data.highlight}</span>
+                </figcaption>
+              </figure>
+            </article>
+          ))}
+        </div>
+
+        <div class="record-body">
+          <div class="ledger">
+            {groups.map((g) => (
+              <section class="ledger-group" aria-labelledby={g.id}>
+                <h3 id={g.id}>{g.label}</h3>
+                <ul>
+                  {g.items.map((p) => (
+                    <li class="ledger-row" id={p.id}>
+                      <div class="row-body">
+                        <h4 class="ledger-title">{p.data.title}</h4>
+                        <span class="ledger-year">{p.data.year}</span>
+                        <p class="ledger-line">{p.data.line}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The turn: Aquanauts highlight -->
+    <section class="spread on-lab turn" id="turn" aria-labelledby="turn-title">
+      <div class="ms-curtain" aria-hidden="true"></div>
+      <div class="page">
+        <div class="turn-grid">
+          <div class="turn-copy">
+            <h2 class="turn-statement" id="turn-title">{s.turn.header}</h2>
+            <p class="turn-desc">{s.turn.description}</p>
+            <div class="turn-shots">
+              {s.turn.shots.map((sh) => <figure><img src={sh.src} alt="" width={sh.width} height={sh.height} loading="lazy" /></figure>)}
+            </div>
+          </div>
+          <div class="turn-media">
+            <figure class="turn-plate">
+              <img class="plate-block" src={s.turn.media.src} alt="" width={s.turn.media.width} height={s.turn.media.height} loading="lazy" />
+            </figure>
+            <p class="turn-link"><a href={s.turn.linkUrl}>{s.turn.linkLabel} <span aria-hidden="true">→</span></a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Originals -->
+    <section class="spread on-lab" id="originals" aria-labelledby="originals-title">
+      <div class="page">
+        <h2 class="sr-only" id="originals-title">Originals</h2>
+        <p class="lab-lede">{s.originals.lede}</p>
+
+        <div class="lab-grid">
+          {games.map((g) => (
+            <article class="original" id={g.id} aria-labelledby={`${g.id}-title`}>
+              <figure class="original-plate">
+                <img class="plate-block" src={g.data.image.src} alt={g.data.imageAlt ?? ''} width={g.data.image.width} height={g.data.image.height} loading="lazy" />
+                <figcaption>
+                  <span class="caption-title">{g.data.title}</span>
+                </figcaption>
+              </figure>
+              <div class="original-note">
+                {g.id === 'lux-obscurata' ? (
+                  <div class="note-flags">
+                    <p class="status">{statusLabel(g.data.status)}</p>
+                    <div class="five-marks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                  </div>
+                ) : (
+                  <p class="status">{statusLabel(g.data.status)}</p>
+                )}
+                <h3 id={`${g.id}-title`}>{g.data.title}</h3>
+                <p class="original-description">{g.data.description}</p>
+                <p class="original-link"><a href={g.data.itchUrl}>{s.originals.playlistTitle} <span aria-hidden="true">→</span></a></p>
+              </div>
+            </article>
+          ))}
+
+          {music.map((m) => (
+            <article class="original" id={m.id} aria-labelledby={`${m.id}-title`}>
+              <figure class="original-plate">
+                {m.data.image ? (
+                  <img class="plate-block" src={m.data.image.src} alt={m.data.imageAlt ?? ''} width={m.data.image.width} height={m.data.image.height} loading="lazy" />
+                ) : (
+                  <div class="plate-block" aria-hidden="true"></div>
+                )}
+                <figcaption>
+                  <span class="caption-title">{m.data.title}</span> — {m.data.artist}
+                </figcaption>
+              </figure>
+              <div class="original-note">
+                <p class="micro">{m.data.medium}</p>
+                <h3 id={`${m.id}-title`}>{m.data.title}</h3>
+                <p class="artist">{m.data.artist}</p>
+                {m.data.status && <p class="status release-status">{statusLabel(m.data.status)}</p>}
+                {m.data.description && <p class="original-description">{m.data.description}</p>}
+                <p class="original-link"><a href={m.data.albumUrl}>{s.originals.listenLabel} <span aria-hidden="true">→</span></a></p>
+              </div>
+            </article>
+          ))}
+
+          <section class="art-section" aria-labelledby="art-title">
+            <div class="art-heading">
+              <h3 id="art-title">{s.originals.art.heading}</h3>
+            </div>
+
+            <div class="carousel">
+              <a class="carousel-arrow" href="#art-first" aria-label="Scroll art to start">‹</a>
+              <div class="strip">
+                {art.map((g, i) => (
+                  <figure class="art-plate" id={i === 0 ? 'art-first' : i === art.length - 1 ? 'art-last' : undefined} data-key={g.id} data-title={g.data.title}>
+                    <img class="plate-block" src={g.data.image.src} alt={g.data.alt ?? ''} width={g.data.image.width} height={g.data.image.height} loading="lazy" style={g.data.objectPosition ? `object-position:${g.data.objectPosition}` : undefined} />
+                  </figure>
+                ))}
+              </div>
+              <a class="carousel-arrow" href="#art-last" aria-label="Scroll art to end">›</a>
+            </div>
+
+            <div class="carousel">
+              <a class="carousel-arrow" href="#photo-first" aria-label="Scroll photography to start">‹</a>
+              <div class="strip">
+                {photos.map((g, i) => (
+                  <figure class="art-plate" id={i === 0 ? 'photo-first' : i === photos.length - 1 ? 'photo-last' : undefined} data-key={g.id} data-title={g.data.title}>
+                    <img class="plate-block" src={g.data.image.src} alt={g.data.alt ?? ''} width={g.data.image.width} height={g.data.image.height} loading="lazy" style={g.data.objectPosition ? `object-position:${g.data.objectPosition}` : undefined} />
+                  </figure>
+                ))}
+              </div>
+              <a class="carousel-arrow" href="#photo-last" aria-label="Scroll photography to end">›</a>
+            </div>
+
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's next -->
+    <section class="spread next on-lab" id="next" aria-labelledby="next-title">
+      <div class="page">
+        <div class="next-grid">
+          <div class="next-banner">
+            <div>
+              <h2 class="next-title" id="next-title">{s.next.title}</h2>
+              <p class="next-copy">{s.next.copy}</p>
+            </div>
+          </div>
+          <div class="next-foot">
+            <a href="#bio">{s.next.link} <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bio + Contact -->
+    <section class="spread" id="bio" aria-labelledby="bio-title">
+      <div class="ms-curtain" aria-hidden="true"></div>
+      <div class="page">
+        <div class="bio-grid">
+          <h2 class="bio-title" id="bio-title">{s.bio.heading}</h2>
+
+          <figure class="portrait">
+            <img class="plate-block" src={portrait.src} alt="" width={portrait.width} height={portrait.height} loading="lazy" />
+            <figcaption>{s.identity}</figcaption>
+          </figure>
+
+          <div class="bio-copy">
+            <p class="micro">{s.bio.label}</p>
+            <p class="bio-text">{s.bio.text}</p>
+
+            <div class="contact" data-colophon={s.motion.colophon} data-copy-label={s.motion.copyLabel}>
+              <p class="micro">{s.bio.contactLabel}</p>
+              <p class="email"><a href={`mailto:${s.email}`}>{s.email}</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <dialog id="fullframe" aria-labelledby="ff-title" data-view-label={s.motion.viewFullFrame} data-title-suffix={s.motion.fullFrame}>
+    <div class="ff-inner">
+      <img class="ff-img" id="ff-img" alt="" />
+      <div class="ff-bar">
+        <span id="ff-title">{s.motion.fullFrame}</span>
+        <button type="button" class="ff-close" id="ff-close">{s.motion.close}</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    /* Edition interactions: gallery presence + full-frame second exposure + trace, colophon copy,
+       masthead current-section state. No scroll listeners. */
+    const root = document.documentElement;
+    root.classList.add('js');
+
+    /* ---------- Gallery ---------- */
+    const figs = Array.from(document.querySelectorAll<HTMLElement>('#originals .strip .art-plate'));
+    const dlg = document.getElementById('fullframe') as HTMLDialogElement | null;
+    const dlgImg = document.getElementById('ff-img') as HTMLImageElement | null;
+    const dlgTitle = document.getElementById('ff-title');
+    const dlgClose = document.getElementById('ff-close');
+    if (figs.length && dlg && dlgImg && dlgTitle && dlgClose && typeof dlg.showModal === 'function') {
+      const viewLabel = dlg.dataset.viewLabel || '';
+      const titleSuffix = dlg.dataset.titleSuffix || '';
+      const KEY = 'ktr-gallery-seen';
+      const meta = (fig: HTMLElement) => {
+        const img = fig.querySelector('img')!;
+        const slug = fig.dataset.key || '';
+        const title = fig.dataset.title || '';
+        return { img, slug, title };
+      };
+      const readSeen = () => {
+        try {
+          const v = JSON.parse(sessionStorage.getItem(KEY) || '[]');
+          return Array.isArray(v) ? v : [];
+        } catch (e) { return []; }
+      };
+      const remember = (slug: string) => {
+        try {
+          const list = readSeen();
+          if (!list.includes(slug)) list.push(slug);
+          sessionStorage.setItem(KEY, JSON.stringify(list));
+          return true;
+        } catch (e) { return false; }
+      };
+      let active: HTMLElement | null = null;
+      const seen = readSeen();
+      figs.forEach((fig) => {
+        const m = meta(fig);
+        if (seen.includes(m.slug)) fig.dataset.seen = 'true';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'plate-expose';
+        btn.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg>';
+        btn.setAttribute('aria-label', viewLabel + ': ' + m.title);
+        btn.title = viewLabel;
+        btn.addEventListener('click', () => openFull(fig));
+        fig.appendChild(btn);
+        fig.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') fig.dataset.present = 'true'; });
+        fig.addEventListener('pointerdown', () => { fig.dataset.present = 'true'; });
+        fig.addEventListener('pointerleave', () => { if (!fig.contains(document.activeElement)) delete fig.dataset.present; });
+        fig.addEventListener('pointercancel', () => { delete fig.dataset.present; });
+        fig.addEventListener('focusin', () => { fig.dataset.present = 'true'; });
+        fig.addEventListener('focusout', () => { if (!fig.matches(':hover')) delete fig.dataset.present; });
+      });
+      const openFull = (fig: HTMLElement) => {
+        const m = meta(fig);
+        active = fig;
+        dlgImg.src = m.img.currentSrc || m.img.src;
+        dlgTitle.textContent = m.title + ' — ' + titleSuffix;
+        root.classList.add('ff-open');
+        dlg.showModal();
+      };
+      dlg.addEventListener('close', () => {
+        root.classList.remove('ff-open');
+        if (active) {
+          const { slug } = meta(active);
+          if (remember(slug)) active.dataset.seen = 'true';
+          active = null;
+        }
+        dlgImg.removeAttribute('src');
+      });
+      dlgClose.addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    }
+
+    /* ---------- The big three: first hover / touch press latches full brightness for the visit ---------- */
+    const LIT_KEY = 'ktr-lit-plates';
+    const readLit = () => {
+      try {
+        const v = JSON.parse(sessionStorage.getItem(LIT_KEY) || '[]');
+        return Array.isArray(v) ? v : [];
+      } catch (e) { return []; }
+    };
+    const rememberLit = (key: string) => {
+      try {
+        const list = readLit();
+        if (!list.includes(key)) list.push(key);
+        sessionStorage.setItem(LIT_KEY, JSON.stringify(list));
+        return true;
+      } catch (e) { return false; }
+    };
+    const lit = readLit();
+    document.querySelectorAll<HTMLElement>('.highlight[data-key]').forEach((host) => {
+      const key = host.dataset.key || '';
+      if (lit.includes(key)) host.dataset.lit = 'true';
+      const latch = () => {
+        if (host.dataset.lit === 'true') return;
+        host.dataset.lit = 'true';
+        rememberLit(key);
+      };
+      host.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') latch(); });
+      host.addEventListener('pointerdown', latch);
+    });
+
+    /* ---------- Presence on the image surfaces (originals, turn media) ---------- */
+    document.querySelectorAll<HTMLElement>('.original, .turn-media').forEach((host) => {
+      host.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') host.dataset.present = 'true'; });
+      host.addEventListener('pointerdown', () => { host.dataset.present = 'true'; });
+      host.addEventListener('pointerleave', () => { if (!host.contains(document.activeElement)) delete host.dataset.present; });
+      host.addEventListener('pointercancel', () => { delete host.dataset.present; });
+      host.addEventListener('focusin', () => { host.dataset.present = 'true'; });
+      host.addEventListener('focusout', () => { if (!host.matches(':hover')) delete host.dataset.present; });
+    });
+
+    /* ---------- Reorientation: masthead marks the section at the reading band ---------- */
+    const navFor: Record<string, HTMLAnchorElement | null> = {
+      cover: null,
+      record: document.querySelector('.masthead nav a[href$="#record"]'),
+      turn: document.querySelector('.masthead nav a[href$="#originals"]'),
+      originals: document.querySelector('.masthead nav a[href$="#originals"]'),
+      next: document.querySelector('.masthead nav a[href$="#next"]'),
+      bio: document.querySelector('.masthead nav a[href$="#bio"]'),
+    };
+    const sections = ['cover', 'record', 'turn', 'originals', 'next', 'bio']
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => !!el);
+    const setCurrent = (id: string) => {
+      const active = navFor[id] || null;
+      Object.values(navFor).forEach((a) => { if (a && a !== active) a.removeAttribute('aria-current'); });
+      if (active) active.setAttribute('aria-current', 'true');
+    };
+    if (sections.length && 'IntersectionObserver' in window) {
+      const atEnd = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const io = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setCurrent(atEnd() ? 'bio' : entry.target.id);
+        }
+      }, { rootMargin: '-10% 0px -84% 0px', threshold: 0 });
+      sections.forEach((el) => io.observe(el));
+      const end = document.createElement('div');
+      end.setAttribute('aria-hidden', 'true');
+      end.style.cssText = 'height:1px;margin:0;padding:0;pointer-events:none';
+      document.body.appendChild(end);
+      const endIO = new IntersectionObserver((entries) => {
+        for (const entry of entries) if (entry.isIntersecting) setCurrent('bio');
+      }, { threshold: 0 });
+      endIO.observe(end);
+    }
+
+    /* ---------- Colophon ---------- */
+    const contact = document.querySelector<HTMLElement>('.contact');
+    const emailLink = contact && contact.querySelector<HTMLAnchorElement>('.email a');
+    if (contact && emailLink && navigator.clipboard && navigator.clipboard.writeText) {
+      const colophon = contact.dataset.colophon || '';
+      const copyLabel = contact.dataset.copyLabel || '';
+      const email = emailLink.textContent!.trim();
+      const emailP = emailLink.parentElement!;
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'email-copy';
+      copyBtn.setAttribute('aria-label', copyLabel);
+      copyBtn.title = copyLabel;
+      copyBtn.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="8" height="8"/><path d="M5.5 5.5V2.5h8v8h-3"/></svg>';
+      const mark = document.createElement('span');
+      mark.className = 'copy-mark';
+      mark.setAttribute('aria-hidden', 'true');
+      emailP.appendChild(copyBtn);
+      emailP.appendChild(mark);
+      const line = document.createElement('p');
+      line.className = 'colophon-line';
+      line.setAttribute('role', 'status');
+      line.setAttribute('aria-live', 'polite');
+      contact.appendChild(line);
+      let timer = 0;
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(email);
+        } catch (e) {
+          return; // declined or unavailable: nothing appears, no error
+        }
+        mark.classList.add('on');
+        line.textContent = colophon;
+        void line.offsetWidth;
+        line.classList.add('show');
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          line.classList.remove('show');
+          window.setTimeout(() => { if (!line.classList.contains('show')) line.textContent = ''; }, 350);
+        }, 4000);
+      });
+    }
+  </script>
+</Site>

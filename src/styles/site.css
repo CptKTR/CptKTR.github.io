@@ -1,0 +1,527 @@
+/* ==========================================================================
+   PORTFOLIO — production stylesheet (gate 3)
+   One file: tokens -> approved edition layout -> motion layer (stage-gated)
+   -> index -> 404. No framework, no build-time CSS deps.
+   ========================================================================== */
+
+:root{
+  --paper:#F3F1EA;
+  --ink:#161513;
+  --block:#8F8B81;
+  --lab:#1B1A18;
+  --aqua:#0D3438;
+  --lamp:#D9973F;
+  --pad:clamp(1.25rem,4vw,4rem);
+  --max:90rem;
+  --stage-top:20%;
+  --stage-bottom:20%;
+  --font-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --font-text:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-text);font-size:clamp(16px,.98vw,17.5px);line-height:1.5;font-weight:400}
+h1,h2,h3,h4,p,figure,ul,ol,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}
+a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+::selection{background:var(--ink);color:var(--paper)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:1rem;top:-5rem;z-index:100;background:var(--paper);color:var(--ink);padding:.6rem .9rem;border:1px solid var(--ink);text-decoration:none}
+.skip:focus{top:1rem}
+.page{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+
+/* Scale above cap: root grows past 1500px, so rem sizes and the 90rem cap
+     keep scaling on large monitors. Below 1500px nothing changes. */
+  @media(min-width:1500px){:root{font-size:18px}}
+  @media(min-width:1900px){:root{font-size:21px}}
+  @media(min-width:2500px){:root{font-size:26px}}
+  *,*::before,*::after{box-sizing:border-box}
+  html{background:var(--paper);-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:clamp(16px,.98vw,17.5px);
+    line-height:1.5;
+    font-weight:400;
+  }
+  h1,h2,h3,h4,p,figure,ul,ol,blockquote{margin:0}
+  ul,ol{padding:0;list-style:none}
+  a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}
+  a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+  ::selection{background:var(--ink);color:var(--paper)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:1rem;top:-5rem;z-index:100;background:var(--paper);color:var(--ink);padding:.6rem .9rem;border:1px solid var(--ink);text-decoration:none}
+  .skip:focus{top:1rem}
+  .page{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+
+  /* Masthead */
+  .masthead{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--ink);position:relative;z-index:40}
+  .masthead .page{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:.85rem}
+  .identity{display:inline-flex;align-items:center;gap:.45em;font-weight:600;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+  .identity-logo{display:block;width:1.75em;height:1.75em;flex:none}
+  .masthead nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1.2rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;line-height:1.4}
+  .masthead nav a{text-decoration:none;border-bottom:1px solid var(--paper);padding-bottom:.15rem;white-space:nowrap}
+  .masthead nav a:hover,.masthead nav a:focus-visible,.masthead nav a[aria-current="page"]{border-bottom-color:currentColor}
+
+  /* Grounds */
+  .spread{--ground:var(--paper);background:var(--ground)}
+  .on-lab{--ground:var(--lab);color:var(--paper)}
+  section[id]{scroll-margin-top:0}
+  li[id]{scroll-margin-top:3.5rem}
+
+  /* Shared spread conventions */
+  .spread{padding-block:clamp(1.25rem,2.4vw,2rem)}
+  .micro{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;margin-bottom:.35rem}
+  .plate-block{background:var(--block);width:100%}
+  img.plate-block{display:block;object-fit:cover}
+  figcaption{font-size:.72rem;line-height:1.45;margin-top:.4rem}
+  .caption-title{font-weight:600}
+  .caption-line{display:block;margin-top:.1rem}
+  .status{display:inline-block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;border:1px solid currentColor;padding:.24em .4em}
+
+  /* Beat 1 — Cover: one short banner, two islands — compressed so 02/06 peeks above fold */
+  .spread-cover{padding-block:1rem clamp(1.25rem,2vw,1.75rem)}
+  .cover-banner{
+    background:var(--block);color:var(--ink);
+    padding:clamp(1rem,1.8vw,1.5rem);
+    min-height:clamp(9rem,14vw,12rem);
+    display:flex;flex-direction:column;justify-content:space-between;gap:.75rem;
+  }
+  .cover-eyebrow{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;line-height:1.4;font-weight:600;max-width:46ch}
+  .cover-claim{
+    font-size:clamp(1.7rem,3.8vw,3.2rem);line-height:.94;letter-spacing:-.045em;
+    font-weight:400;text-wrap:balance;
+  }
+  .cover-claim .line{display:block}
+  .cover-claim .line-2{font-weight:600}
+  .cover-claim .line-3{font-weight:600;margin-left:clamp(1rem,5vw,4rem)}
+  .cover-claim .line-4{font-weight:600}
+  .cover-islands{
+    display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+    column-gap:clamp(1.25rem,2.5vw,2.5rem);row-gap:.9rem;
+    margin-top:clamp(.9rem,1.6vw,1.25rem);align-items:start;
+  }
+  .cover-island-a{grid-column:1/-1;justify-self:end;width:100%;max-width:36rem;text-align:left}
+  .cover-deck{max-width:38rem;font-size:clamp(.95rem,1.05vw,1.02rem);line-height:1.45}
+
+  /* Beat 2 — The record: highlights row over a two-column ledger */
+  .record-body{margin-left:0}
+  .beat-lede{max-width:64ch;font-size:clamp(.95rem,1.15vw,1.05rem);line-height:1.35;letter-spacing:-.005em}
+  .highlights-head{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:clamp(.25rem,.6vw,.5rem);border-top:1px solid var(--block);padding-top:.4rem}
+  .highlights{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:clamp(.75rem,1.4vw,1.1rem);
+    margin-block:clamp(.6rem,1.2vw,.9rem) clamp(.5rem,1vw,.75rem);
+  }
+  .highlight{margin:0;display:flex;flex-direction:column}
+  .highlight .plate-block{aspect-ratio:16/9}
+  .highlight .caption-title{font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.2;letter-spacing:-.01em;display:block;margin-bottom:.15rem}
+  .highlight-line{margin-top:.2rem;font-size:.76rem;line-height:1.35;max-width:58ch}
+
+  .ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(1rem,2vw,2rem);row-gap:clamp(.75rem,1.5vw,1.1rem);margin-top:clamp(.5rem,1vw,.75rem)}
+  .ledger-group h3{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:.25rem;margin-bottom:0}
+  .ledger-row{
+    display:block;
+    padding-block:.27rem;border-bottom:1px solid var(--block);
+  }
+  .ledger-row .row-body{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    column-gap:.5rem;row-gap:.05rem;align-items:baseline;
+  }
+  .ledger-row:last-child{border-bottom:0}
+  .ledger-row:target{outline:1px solid currentColor;outline-offset:4px}
+  .ledger-title{grid-column:1;font-size:.78rem;line-height:1.25;font-weight:600}
+  .ledger-year{grid-column:2;text-align:right;font-size:.6rem;letter-spacing:.07em;text-transform:uppercase;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ledger-line{grid-column:1/-1;font-size:.72rem;line-height:1.35;max-width:60ch}
+  /* Beat 3 — The turn: Aquanauts highlight, copy and media side by side */
+  .turn{padding-block:clamp(1.25rem,2.4vw,2rem)}
+  .turn-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1.5rem,3vw,3rem);row-gap:.75rem;align-items:center}
+  .turn-copy{grid-column:1/span 6}
+  .turn-statement{font-size:clamp(1.65rem,3.1vw,2.85rem);line-height:1.24;font-style:italic;font-weight:400;letter-spacing:-.02em;max-width:26ch;text-wrap:pretty}
+  .turn-desc{margin-top:.9rem;max-width:48ch;font-size:clamp(.95rem,1.05vw,1.05rem);line-height:1.5;text-wrap:pretty}
+  .turn-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:1rem}
+  .turn-shots figure{margin:0}
+  .turn-shots img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+  .turn-media{grid-column:7/span 6;margin:0}
+  .turn-plate{margin:0}
+  .turn-plate .plate-block{aspect-ratio:16/9}
+  /* Placeholder GIF is 1.2:1 in a 16:9 slot — show the whole loop, centred on the lab ground. */
+  .turn-plate img.plate-block{object-fit:contain;background:var(--lab)}
+  .turn-link{margin-top:.6rem;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+  .turn-link a{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:.15rem}
+
+  /* Beat 4 — Originals: a three-up row, a proof strip, a four-up art row */
+  .lab-lede{max-width:52ch;margin-bottom:clamp(.6rem,1.4vw,1rem)}
+  .lab-grid{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    column-gap:clamp(1.5rem,3vw,2.5rem);row-gap:clamp(.75rem,1.6vw,1.1rem);
+    align-items:stretch;margin-right:0;
+  }
+  .original{grid-column:auto;margin:0;display:flex;flex-direction:column}
+  .original-plate{margin:0}
+  .original .plate-block{aspect-ratio:3/2}
+  .original-note{padding-top:.6rem;flex:1;display:flex;flex-direction:column}
+  .original-note h3{font-size:clamp(1.05rem,1.7vw,1.45rem);line-height:1.15;font-weight:600;letter-spacing:-.02em}
+  .original-note .status{align-self:flex-start}
+  .note-flags{display:flex;align-items:center;gap:.45rem}
+  .note-flags .five-marks{margin-left:0}
+  .original-description{margin-top:.35rem;font-size:.86rem;line-height:1.45;max-width:52ch}
+  .original-link{margin-top:auto;padding-top:.5rem;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;align-self:flex-start}
+  .original-link a{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:.15rem}
+  .five-marks{display:inline-flex;gap:.3rem;margin-left:.5rem;height:.85rem;vertical-align:middle;align-items:flex-end}
+  .five-marks span{display:block;width:2px;height:100%;background:currentColor}
+  .lux-note .five-marks{margin-left:.45rem}
+  .artist{font-size:.9rem;margin-top:.15rem}
+
+  .art-section{grid-column:1/-1;margin-top:0}
+  .art-heading{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.35rem}
+  .art-heading h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+  .carousel{--strip-gap:clamp(.75rem,1.5vw,1.25rem);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(.4rem,.8vw,.7rem);margin-top:0}
+  .carousel-arrow{display:inline-flex;align-items:center;justify-content:center;width:1.4rem;height:1.4rem;flex:none;text-decoration:none;font-size:1.05rem;line-height:1;opacity:.65}
+  .carousel-arrow:hover,.carousel-arrow:focus-visible{opacity:1}
+  /* Four complete plates per view, centered in the strip, no visible scrollbar; pages snap every fourth plate. */
+  .strip{display:flex;gap:var(--strip-gap);justify-content:safe center;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;margin:0}
+  .strip::-webkit-scrollbar{display:none}
+  .strip .art-plate{flex:0 0 calc((100% - 3 * var(--strip-gap)) / 4);margin:0}
+  .strip .art-plate:nth-child(4n+1){scroll-snap-align:start}
+  .art-plate{margin:0}
+  .art-plate .plate-block{aspect-ratio:3/2}
+  .art-note{margin-top:.5rem;font-size:.8rem;line-height:1.45}
+  .art-note a{text-decoration:underline}
+
+  /* Beat 5 — What's next: right-justified bookend */
+  .next{padding-block:clamp(1.25rem,2.4vw,2rem)}
+  .next-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1.5rem,3vw,3rem);row-gap:.75rem;align-items:end}
+  .next-banner{
+    grid-column:1/-1;grid-row:1;justify-self:end;width:100%;max-width:36rem;text-align:left;
+    background:var(--block);color:var(--ink);
+    padding:clamp(1.25rem,2.6vw,2.25rem);min-height:clamp(9rem,14vw,12rem);
+    display:flex;flex-direction:column;justify-content:space-between;gap:1rem;
+  }
+  .next-title{font-size:clamp(1.7rem,3.6vw,3rem);line-height:.98;letter-spacing:-.04em;font-weight:600}
+  .next-copy{max-width:46ch;font-size:1rem;line-height:1.5;margin-top:.5rem}
+  .next-foot{grid-column:1/-1;grid-row:2;display:flex;flex-direction:column;gap:.6rem;align-items:flex-end;text-align:right;justify-self:end;width:100%;max-width:36rem}
+
+  /* Beat 6 — Bio + Contact: title, portrait, and copy share two rows */
+  .bio-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1.5rem,3vw,3rem);row-gap:.75rem;align-items:start}
+  .bio-title{grid-column:1/-1;grid-row:1;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1;letter-spacing:-.04em;font-weight:600}
+  .portrait{grid-column:1/span 4;grid-row:2;margin:0}
+  .portrait .plate-block{aspect-ratio:4/5}
+  .bio-copy{grid-column:5/span 8;grid-row:2}
+  .bio-text{max-width:66ch;font-size:clamp(.98rem,1.05vw,1.05rem);line-height:1.55;text-wrap:pretty}
+  .contact{margin-top:.75rem;border-top:1px solid var(--block);padding-top:.6rem}
+  .email{font-size:clamp(1rem,1.5vw,1.3rem);line-height:1.3;word-break:break-word}
+  .email a{text-decoration:underline}
+
+  /* Compact holds L/R — grids scale down instead of stacking until true mobile */
+  @media (max-width:760px){
+    .turn-statement{font-size:clamp(1.25rem,4vw,1.7rem)}
+    .next-title{font-size:clamp(1.5rem,5vw,2.2rem)}
+    .bio-title{font-size:clamp(1.5rem,5vw,2rem)}
+    .masthead .page{gap:1rem}
+    .masthead nav{gap:.3rem .8rem}
+  }
+
+  /* Mobile reflow — one breakpoint (true small screens only) */
+  @media (max-width:560px){
+    .masthead{position:sticky;top:0;z-index:40}
+    .masthead .page{padding-block:.6rem;gap:.75rem;flex-wrap:nowrap}
+    .identity{font-size:.9rem}
+    .masthead nav{font-size:.62rem;letter-spacing:.08em;gap:.25rem .75rem;flex-wrap:nowrap}
+    .nav-record,.nav-originals,.nav-next{display:none}
+    section[id]{scroll-margin-top:3rem}
+    li[id]{scroll-margin-top:7rem}
+
+    .spread{padding-block:1.25rem}
+    .spread-cover{padding-block:1rem 1.5rem}
+    .cover-banner{min-height:0;padding:1.25rem;gap:1rem}
+    .cover-eyebrow{font-size:.64rem}
+    .cover-claim{font-size:clamp(1.9rem,8vw,3rem)}
+    .cover-claim .line-3{margin-left:0}
+    .cover-islands{grid-template-columns:1fr;gap:1rem;margin-top:1rem}
+    .cover-island-a{grid-column:1/-1;grid-row:auto;justify-self:stretch;max-width:none;text-align:left}
+    .cover-deck{font-size:.98rem}
+
+    .beat-lede{font-size:1rem}
+    .record-body{margin-left:0}
+    .highlights-head{margin-top:.75rem}
+    .highlights{grid-template-columns:1fr;gap:1rem;margin-block:.75rem 1rem}
+    .highlight .plate-block{aspect-ratio:16/9}
+
+    .ledger{grid-template-columns:1fr;gap:.9rem;margin-top:.75rem}
+
+    .turn{padding-block:1.5rem}
+    .turn-grid{grid-template-columns:1fr;gap:1rem}
+    .turn-copy,.turn-media{grid-column:1/-1;grid-row:auto}
+    .turn-statement{font-size:clamp(1.4rem,5.6vw,2rem);max-width:100%}
+
+    .lab-lede{margin-bottom:.75rem}
+    .lab-grid{grid-template-columns:1fr;gap:1rem;margin-right:0}
+    .original .plate-block{aspect-ratio:16/9}
+    .original-description{font-size:.92rem}
+
+    .strip{scroll-snap-type:x proximity}
+    .strip .art-plate{flex-basis:clamp(14rem,78%,22rem);scroll-snap-align:start}
+    .art-heading{flex-direction:column;align-items:flex-start;gap:.25rem}
+
+    .next{padding-block:1.5rem}
+    .next-grid{grid-template-columns:1fr;gap:.9rem}
+    .next-banner,.next-foot{grid-column:1/-1;grid-row:auto;justify-self:stretch;max-width:none}
+    .next-banner{min-height:0;padding:1.25rem}
+    .next-title{font-size:clamp(1.8rem,8vw,2.6rem)}
+    .next-foot{flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+
+    .bio-grid{grid-template-columns:1fr;gap:.9rem}
+    .bio-title{grid-column:1/-1;grid-row:auto;font-size:clamp(1.8rem,8vw,2.4rem)}
+    .portrait{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:110px minmax(0,1fr);gap:.9rem;align-items:end}
+    .portrait .plate-block{aspect-ratio:4/5}
+    .bio-copy{grid-column:1/-1;grid-row:auto}
+    .bio-text{font-size:1rem}
+    .contact{margin-top:.75rem}
+  }
+
+/* ==========================================================================
+     MOTION STUDY — gate 2. Throwaway layer over the frozen gate-1 edition.
+     1  gallery inspection + trace (from the gate-2 proof)
+     2  reorientation state (masthead current section)
+     3  colophon (copy email -> mark + quiet line)
+     4  structural scaffolding (hidden unless motion runs)
+     5  motion layer — only with .js + scroll timelines + no reduced-motion
+     ========================================================================== */
+
+  /* ---------- 1. Gallery: presence lift, full-frame second exposure, trace ---------- */
+  .strip .art-plate{position:relative}
+  .strip .art-plate .plate-block,
+  .strip .art-plate::before,
+  .plate-expose{transition:opacity .18s ease, filter .18s ease}
+  .js .strip .art-plate .plate-block{filter:brightness(.84)}
+  .js .strip .art-plate[data-present="true"] .plate-block{filter:brightness(1.04)}
+  .js .strip .art-plate::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--paper);opacity:0;pointer-events:none;z-index:2}
+  .js .strip .art-plate[data-seen="true"]::before{opacity:.55}
+  .plate-expose{position:absolute;right:.4rem;bottom:.4rem;z-index:3;display:inline-flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;padding:0;background:rgba(22,22,22,.72);color:var(--paper);border:0;border-radius:2px;cursor:zoom-in;opacity:0}
+  .plate-expose svg{display:block;width:.95rem;height:.95rem}
+  .strip .art-plate:hover .plate-expose,
+  .strip .art-plate:focus-within .plate-expose,
+  .strip .art-plate[data-seen="true"] .plate-expose{opacity:.9}
+  .plate-expose:hover,.plate-expose:focus-visible{opacity:1;outline:2px solid var(--paper);outline-offset:3px}
+  @media (hover:none){.strip .art-plate .plate-expose{opacity:.9}}
+  #fullframe{padding:0;border:0;background:#161616;color:var(--paper);max-width:min(92vw,1500px);max-height:92vh;font:inherit}
+  #fullframe::backdrop{background:rgba(12,12,12,.88)}
+  #fullframe .ff-inner{display:flex;flex-direction:column;gap:.6rem;padding:.7rem}
+  #fullframe .ff-img{display:block;max-width:min(88vw,1440px);max-height:78vh;width:auto;height:auto;margin-inline:auto}
+  #fullframe .ff-bar{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;line-height:1.4}
+  #fullframe .ff-close{background:none;border:1px solid var(--paper);color:var(--paper);font:inherit;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:.34em .7em;cursor:pointer;flex:none}
+  #fullframe .ff-close:hover{background:var(--paper);color:#161616}
+  #fullframe .ff-close:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+  html.ff-open{overflow:hidden}
+
+  /* ---------- 2. Reorientation: current section marked in the masthead (state, not motion) ---------- */
+  .masthead nav a[aria-current="true"]{border-bottom-color:currentColor}
+
+  /* ---------- 3. Colophon (Bio + Contact): icon-only copy control, registration mark, quiet line ---------- */
+  .email{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+  .email-copy{display:none}
+  .js .email-copy{display:inline-flex;align-items:center;justify-content:center;width:1.6rem;height:1.6rem;padding:0;border:0;border-radius:2px;background:var(--ink);color:var(--paper);cursor:pointer;opacity:.85;transition:opacity .15s ease}
+  .js .email-copy svg{display:block;width:.9rem;height:.9rem}
+  .js .email-copy:hover,.js .email-copy:focus-visible{opacity:1}
+  .js .email-copy:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .copy-mark{display:none;width:6px;height:6px;background:var(--ink);flex:none}
+  .copy-mark.on{display:inline-block}
+  .colophon-line{max-width:44ch;margin-top:.15rem;font-size:.78rem;line-height:1.45;opacity:0;transition:opacity .3s ease}
+  .colophon-line.show{opacity:.8}
+  @media (prefers-reduced-motion:reduce){.email-copy,.colophon-line{transition:none}}
+
+  /* ---------- 4. Structural scaffolding (inert unless the motion layer applies) ---------- */
+  .ms-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;pointer-events:none;background:#EDEDED;mix-blend-mode:difference;opacity:0;transform-origin:0 50%;transform:scaleX(0)}
+  .marginalia{position:absolute;right:clamp(1rem,1.8vw,1.5rem);top:clamp(1rem,1.8vw,1.5rem);display:none;align-items:baseline;column-gap:.5em;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;line-height:1.4;pointer-events:none}
+  .marginalia .mw{display:inline-block}
+  .marginalia .mw:not(:last-child)::after{content:"·";margin-left:.5em;opacity:.55}
+  #turn,#bio{position:relative}
+  #turn .turn-grid,#bio .bio-grid{position:relative;z-index:1}
+  .ms-curtain{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0}
+  #turn .ms-curtain{background:var(--paper)}
+  #bio .ms-curtain{background:var(--lab)}
+
+  /* Presence on the other image surfaces: held back at rest, full on approach / focus / touch.
+     Opacity lift only — never on text, no filter conflict with the scroll arcs. */
+  .js .original .plate-block,
+  .js .turn-media .plate-block{opacity:.9;transition:opacity .18s ease}
+  .js .original[data-present="true"] .plate-block,
+  .js .turn-media[data-present="true"] .plate-block{opacity:1}
+
+  /* The big three record cards: before hover the plate sits as a faint gray ghost and there is no text;
+     the first hover / touch press reveals the full plate in colour and the full text, and latches for the visit. */
+  .js .highlight{cursor:pointer}
+  .js .highlight .plate-block{opacity:.16;filter:grayscale(1);transition:opacity .45s ease,filter .45s ease}
+  .js .highlight figcaption{opacity:0;translate:0 6px;transition:opacity .45s ease,translate .45s cubic-bezier(.22,1,.36,1);transition-delay:.08s}
+  .js .highlight[data-lit="true"] .plate-block{opacity:1;filter:none}
+  .js .highlight[data-lit="true"] figcaption{opacity:1;translate:0 0}
+
+  /* ---------- 5. Motion layer: JS + scroll timelines + no reduced-motion only ---------- */
+  @supports (animation-timeline: scroll()) and (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+
+      /* --- 5a. The march (Project History + plates) — pass 3: visible light.
+         Plates fall to 55% brightness at the screen edges and come to full light as they cross the
+         centre (chiaroscuro; images only, text contrast never touched). Each ledger row draws an ink
+         underline left -> right as it enters, holds it while it is read, and lets it wipe away
+         rightward as the row leaves; a faint ink tint washes across the row at centre. Group heading
+         rules draw with the same rhythm. Everything reverses on scroll-up. --- */
+      @keyframes ms-arc{0%,100%{filter:brightness(.55)}50%{filter:brightness(1.05)}}
+      .js .original .plate-block,
+      .js .strip{
+        animation:ms-arc linear both;
+        animation-timeline:view();
+        animation-range:cover 0% cover 100%;
+        view-timeline-inset:var(--stage-top) var(--stage-bottom);
+      }
+      @keyframes ms-sweep{
+        0%{clip-path:inset(0 100% 0 0)}
+        28%{clip-path:inset(0 0 0 0)}
+        72%{clip-path:inset(0 0 0 0)}
+        94%{clip-path:inset(0 0 0 100%)}
+        100%{clip-path:inset(0 0 0 100%)}
+      }
+      @keyframes ms-tint{0%,100%{background-color:rgba(22,22,22,0)}50%{background-color:rgba(22,22,22,.045)}}
+      /* Ledger rows: each row has its own reveal band (--in-a/--in-b) and wipe band (--out-a/--out-b) in
+         cover % of its pass through the stage. Text and underline share the entry band so the clip edge
+         and the line edge travel together; the text then stays while only the line wipes off rightward.
+         The per-row schedule lives in the nth-child rules below. */
+      @keyframes ms-write-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+      @keyframes ms-line-out{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+      .js .ledger-row{
+        --in-a:0%;--in-b:28%;--out-a:72%;--out-b:94%;
+        position:relative;view-timeline:--row block;view-timeline-inset:var(--stage-top) var(--stage-bottom);
+        animation:ms-tint linear both;animation-timeline:--row;animation-range:cover 0% cover 100%;
+      }
+      .js .ledger-row::after{
+        content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);pointer-events:none;
+        animation:ms-write-in linear both,ms-line-out linear forwards;
+        animation-timeline:--row,--row;
+        animation-range:cover var(--in-a) cover var(--in-b),cover var(--out-a) cover var(--out-b);
+      }
+      .js .ledger-row .row-body{
+        animation:ms-write-in linear both;animation-timeline:--row;
+        animation-range:cover var(--in-a) cover var(--in-b);
+      }
+      /* Per-row reveal schedule: alternating columns start at different heights and draw at different speeds. */
+      .js .ledger-group:nth-child(1) .ledger-row:nth-child(1){--in-a:0%;--in-b:30%;--out-a:74%;--out-b:94%}   /* Wonderverse */
+      .js .ledger-group:nth-child(2) .ledger-row:nth-child(1){--in-a:6%;--in-b:24%;--out-a:70%;--out-b:90%}   /* Shanghai */
+      .js .ledger-group:nth-child(1) .ledger-row:nth-child(2){--in-a:2%;--in-b:26%;--out-a:76%;--out-b:96%}   /* Starcruiser */
+      .js .ledger-group:nth-child(2) .ledger-row:nth-child(2){--in-a:8%;--in-b:34%;--out-a:72%;--out-b:92%}   /* Haunted Mansion */
+      .js .ledger-group:nth-child(1) .ledger-row:nth-child(3){--in-a:4%;--in-b:22%;--out-a:78%;--out-b:96%}   /* Riyadh */
+      .js .ledger-group:nth-child(2) .ledger-row:nth-child(3){--in-a:0%;--in-b:30%;--out-a:70%;--out-b:90%}   /* Jungle Cruise */
+      .js .ledger-group:nth-child(3) .ledger-row:nth-child(1){--in-a:10%;--in-b:38%;--out-a:76%;--out-b:94%}  /* LEVEL99 */
+      .js .ledger-group:nth-child(4) .ledger-row:nth-child(1){--in-a:3%;--in-b:25%;--out-a:72%;--out-b:90%}   /* Tokyo */
+      .js .ledger-group:nth-child(3) .ledger-row:nth-child(2){--in-a:6%;--in-b:30%;--out-a:78%;--out-b:96%}   /* Soarin' */
+      .js .ledger-group:nth-child(4) .ledger-row:nth-child(2){--in-a:1%;--in-b:22%;--out-a:74%;--out-b:92%}   /* Imagineering R&D */
+      .js .ledger-group h3{position:relative;border-bottom-color:rgba(22,22,22,.18);view-timeline:--rule block;view-timeline-inset:var(--stage-top) var(--stage-bottom)}
+      .js .ledger-group h3::after{
+        content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);pointer-events:none;
+        animation:ms-sweep linear both;animation-timeline:--rule;animation-range:cover 0% cover 100%;
+      }
+
+      /* --- 5b. Signature 1 — the fan-out headline (cover). At rest the three words are a left-aligned
+         stack. Arrival: each line rises out of its own overflow mask. First scroll (0 -> 140px only):
+         Direction stays put left; Magnifies slides right to 42% and Design slides further right to 84%
+         of the banner width — left-aligned words placing themselves across the width. Reversible.
+         Desktop only (>=761px); mobile stays a left stack. With reduced motion or no scroll timelines
+         the stylesheet's static end state (42% / 84%) applies instead. --- */
+      @keyframes ms-rise{from{opacity:0;transform:translateY(.55em)}to{opacity:1;transform:translateY(0)}}
+      @keyframes ms-line-up{from{transform:translateY(180%)}to{transform:translateY(0)}}
+      @keyframes ms-fan-2{to{padding-left:21%}}
+      @keyframes ms-fan-3{to{padding-left:42%}}
+      @keyframes ms-light{from{opacity:0}to{opacity:.72}}
+      @keyframes ms-progress{to{transform:scaleX(1)}}
+      .js .cover-claim .line-inner{animation:ms-line-up .8s cubic-bezier(.22,1,.36,1) both}
+      .js .cover-claim .line-1 .line-inner{animation-delay:.05s}
+      .js .cover-claim .line-2 .line-inner{animation-delay:.17s}
+      .js .cover-claim .line-3 .line-inner{animation-delay:.29s}
+      @media (min-width:761px){
+        .js .cover-claim .line-2{padding-left:0;animation:ms-fan-2 linear both;animation-timeline:scroll(root block);animation-range:0 140px}
+        .js .cover-claim .line-3{padding-left:0;animation:ms-fan-3 linear both;animation-timeline:scroll(root block);animation-range:0 140px}
+      }
+      .js .cover-island-a{animation:ms-rise .55s cubic-bezier(.22,1,.36,1) .35s both}
+      @media (min-width:761px){
+        .js .marginalia{display:flex}
+        .js .marginalia .mw-a{animation:ms-light linear both;animation-timeline:scroll(root block);animation-range:0 120px}
+        .js .marginalia .mw-b{animation:ms-light linear both;animation-timeline:scroll(root block);animation-range:80px 200px}
+        .js .marginalia .mw-c{animation:ms-light linear both;animation-timeline:scroll(root block);animation-range:160px 280px}
+      }
+      .js .ms-progress{opacity:1;animation:ms-progress linear both;animation-timeline:scroll(root block)}
+
+      /* --- 5c. Signature 2 — the dark act. The crossing (turn): paper veil over the lab fades out as the
+         turn travels through the middle of the screen (entry 40vh -> 80vh) and the Aquanauts block
+         follows (80vh -> 105vh). (The travelling gutter rule was reviewed and removed — the crossing
+         is ground and content only.)
+         What's Next stays in the lab ground (section carries on-lab). The return of light happens once,
+         at Bio + Contact: a lab veil lifts (entry 15% -> 70% of the last section) and the bio follows
+         (entry 65% -> 100%). Turn ranges are in vh so the crossing sweeps the middle of the screen. --- */
+      @keyframes ms-curtain-out{from{opacity:1}to{opacity:0}}
+      @keyframes ms-content-in{from{opacity:0}to{opacity:1}}
+      .js #turn{view-timeline:--turn block}
+      .js #bio{view-timeline:--bio block}
+      /* Turn (owner review): the block must be alive as soon as it enters — the aqua ground arrives with the
+         first pixels (veil clears entry 0vh -> 20vh) and the Aquanauts content starts at entry 15vh, fully
+         in by entry 42vh (top edge at 58vh), no empty dead band while entering. */
+      .js #turn .ms-curtain{opacity:1;animation:ms-curtain-out linear both;animation-timeline:--turn;animation-range:entry 0vh entry 20vh}
+      .js #turn .turn-grid{animation:ms-content-in linear both;animation-timeline:--turn;animation-range:entry 15vh entry 42vh}
+      /* Bio is the last section, so its entry 100% is the page end (works for any section/viewport height):
+         the lab veil lifts over entry 15% -> 70%; the portrait is fully revealed from the first pixel
+         (no fade, no dimming, above the veil); the title and copy follow over entry 65% -> 100%. */
+      .js #bio .ms-curtain{opacity:1;animation:ms-curtain-out linear both;animation-timeline:--bio;animation-range:entry 15% entry 70%}
+      .js #bio .bio-title,.js #bio .bio-copy{animation:ms-content-in linear both;animation-timeline:--bio;animation-range:entry 65% entry 100%}
+    }
+  }
+
+/* ==========================================================================
+   PRODUCTION ART DIRECTION — type, palette, accent (no copy changes)
+   ========================================================================== */
+.cover-claim,.turn-statement,.next-title,.bio-title,.original-note h3,.highlight .caption-title{font-family:var(--font-display);letter-spacing:-.01em}
+.cover-claim{letter-spacing:-.02em}
+.cover-banner{background:var(--ink);color:var(--paper)}
+#turn.on-lab{--ground:var(--aqua)}
+.marginalia{color:var(--lamp)}
+.next-banner{background:var(--paper);color:var(--ink)}
+#fullframe{background:var(--ink)}
+.js .strip .art-plate::before{background:var(--lamp)}
+.copy-mark{background:var(--lamp)}
+.turn-desc,.lab-lede,.next-copy,.original-description,.bio-text,.cover-deck{max-width:62ch}
+
+/* Astro image attributes: let CSS aspect ratios own the box height */
+img.plate-block{height:auto}
+.turn-shots img{height:auto}
+
+
+/* Owner review 2026-12-31: Project History label centred; reduced-motion keeps the hover reveals instant */
+.highlights-head{justify-content:center;text-align:center}
+@media (prefers-reduced-motion:reduce){.js .highlight .plate-block,.js .highlight figcaption{transition:none}}
+
+/* Owner review 2026-12-31 (round 5): cover headline back to the pre-spread size (banner does not grow).
+   All three lines are left-aligned; the spread lives only in the words' positions: static end state
+   (no JS / reduced motion) puts Magnifies at 42% and Design at 84% of the banner; the motion layer
+   starts them at 0 and fans them out over the first 140px of scroll. Mobile: plain left stack. */
+.cover-claim{width:100%;letter-spacing:-.03em;font-weight:400}
+.cover-claim .line{display:block;position:relative;clip-path:inset(-.26em -.02em -.36em -.02em);text-align:left}
+.cover-claim .line-1{text-align:left}
+.cover-claim .line-2{text-align:left;font-weight:600}
+.cover-claim .line-3{text-align:left;font-weight:600;margin-left:0}
+.cover-claim .line-inner{display:inline-block}
+@media (min-width:761px){
+  .cover-claim .line-2{padding-left:21%}
+  .cover-claim .line-3{padding-left:42%}
+}
+
+
+/* Owner review 2026-12-31 (round 3): gallery subheads removed; the two carousels get their own spacing */
+.art-section .carousel{margin-top:.9rem}
+
+.cover-banner{overflow:hidden}
+
+
+/* Owner review 2026-12-31 (round 8): Tone Poems release badge spacing */
+.release-status{margin-top:.5rem;align-self:flex-start}
+

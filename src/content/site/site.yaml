@@ -1,0 +1,61 @@
+identity: "Kyle Thomas Reid"
+email: "Kyle.T.Reid@protonmail.com"
+eyebrow: "Creative direction for location-based entertainment & interactives"
+headline:
+  - "Direction"
+  - "Magnifies"
+  - "Design"
+deck: "With over twenty years experience, Kyle makes vision executable through clear direction and narrative empowerment."
+nav:
+  skip: "Skip to content"
+  record: "Record"
+  originals: "Originals"
+  whatsNext: "What's Next"
+  bio: "Bio + Contact"
+highlights:
+  heading: "Project History"
+  slugs:
+    - "level99"
+    - "galactic-starcruiser"
+    - "shanghai-disneyland"
+groups:
+  lbe: "Location-based entertainment"
+  attractions: "Attractions"
+  games: "Games & interactive"
+  rd: "Research & development"
+turn:
+  header: "Aquanauts — Prototype"
+  description: 'Manage a crew of 7 in a cozy submarine sim inspired by "20k Leagues Under the Sea"'
+  linkLabel: "Play on itch.io"
+  linkUrl: "https://the-cpt-nemo.itch.io/aquanauts"
+  media: "../../assets/games/aquanauts-dive.gif"
+  shots:
+    - "../../assets/games/aquanauts-1.png"
+    - "../../assets/games/aquanauts-2.png"
+    - "../../assets/games/aquanauts-3.png"
+originals:
+  lede: "Original games, music, art, and more"
+  playlistTitle: "Play on itch.io"
+  listenLabel: "Listen on Bandcamp"
+  art:
+    heading: "Art & photography"
+    plateCount: "24"
+next:
+  title: "What's next"
+  copy: "Interested in collaborating or want to see what Kyle's up to next?"
+  link: "Start a conversation"
+bio:
+  heading: "Bio + Contact"
+  label: "Biography"
+  text: "Creative director for location-based entertainment and events. Started as a Disneyland attractions cast member — Jungle Cruise skipper, Main Street Opera House lead, Big Thunder Mountain operator — then twenty years across Disney parks and Imagineering R&D, flagship destinations from Shanghai to Riyadh, and most recently LEVEL99. He makes vision executable: turning subjective ambition into shared direction specialists can act on."
+  contactLabel: "Contact"
+motion:
+  marginalia:
+    - "ambition"
+    - "language"
+    - "action"
+  copyLabel: "Copy email address"
+  colophon: "Address copied. The rest can be a conversation."
+  viewFullFrame: "View full frame"
+  fullFrame: "Full frame"
+  close: "Close"
